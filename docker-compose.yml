@@ -1,0 +1,13 @@
+services:
+  kural:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kural-assistive-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped
