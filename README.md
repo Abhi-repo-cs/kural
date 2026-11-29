@@ -4,6 +4,8 @@
 
 ---
 
+live platform link: https://kural-tanj.onrender.com/
+
 ## 🚀 How to Run from GitHub
 
 ### 🔒 Zero-Secret Guarantee
