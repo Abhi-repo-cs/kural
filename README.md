@@ -4,41 +4,123 @@
 
 ---
 
-How to Run from GitHub
-Zero-Secret Guarantee: No .env file or API keys are required. Kural automatically starts in 100% Local Offline Fallback Mode.
-Step 1: Clone the Repository
-Bash
+## 🚀 How to Run from GitHub
+
+### 🔒 Zero-Secret Guarantee
+
+No `.env` file or API keys are required to run Kural.
+
+Kural automatically starts in **100% Local Offline Fallback Mode**, allowing you to run the application locally without configuring external AI services.
+
+### Step 1: Clone the Repository
+
+Open your terminal and execute:
+
+```bash
 git clone https://github.com/Abhi-repo-cs/kural.git
 cd kural
-Step 2: Run Using Either Docker or Node.js
-Option A: One-Command Docker Run (Recommended)
-Windows Users: Make sure Docker Desktop is open, shows Engine running (green), and is using Linux containers before running this command.
-Bash
-docker-compose up --build
-(Or docker compose up --build on newer Docker CLI versions.)
-Once you see Kural (குரல்) running on http://localhost:3000, open http://localhost:3000 in Google Chrome or Microsoft Edge.
-To stop the container:
-Bash
-docker-compose down
-Option B: Run Directly with Node.js (No Docker Required)
-Requires Node.js 18+ (Node 20 recommended):
-Bash
-npm install
-npm run build
-npm start
-Open http://localhost:3000 in Chrome or Edge.
-Option C: Local Development Mode (Hot Reload)
-Run the backend and Vite dev server in two terminals:
-Bash
-# Terminal 1 (API server on port 3000)
-npm start
+```
 
-# Terminal 2 (React dev server on port 5173 with /api proxy)
+### Step 2: Choose Your Setup Method
+
+You can run Kural using Docker, Node.js, or local development mode.
+
+#### Option A: Docker (Recommended)
+
+**Prerequisites:**
+- Docker Desktop installed.
+- Docker Desktop running with the Docker Engine active.
+- Linux containers enabled.
+
+Run the following command:
+
+```bash
+docker-compose up --build
+```
+
+Alternatively, with newer Docker CLI versions:
+
+```bash
+docker compose up --build
+```
+
+Once the application starts, open:
+
+**http://localhost:3000**
+
+For the best experience, use **Google Chrome** or **Microsoft Edge**.
+
+To stop the application:
+
+```bash
+docker-compose down
+```
+
+#### Option B: Run Directly with Node.js
+
+**Prerequisite:** Node.js 18+ (Node.js 20 recommended).
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+Start the application:
+
+```bash
+npm start
+```
+
+Open **http://localhost:3000** in your browser.
+
+#### Option C: Local Development Mode (Hot Reload)
+
+For development, run the backend and frontend separately using two terminal windows.
+
+**Terminal 1 – Backend API Server (Port 3000)**
+
+```bash
+npm start
+```
+
+**Terminal 2 – React + Vite Development Server (Port 5173)**
+
+```bash
 npm run dev
-Optional: Enable Cloud Gemini Mode
-Bash
-# macOS / Linux
+```
+
+The Vite development server uses the `/api` proxy to communicate with the backend.
+
+Open **http://localhost:5173** to access the development version.
+
+### ☁️ Optional: Enable Cloud Gemini Mode
+
+Kural supports an optional cloud-based Gemini integration.
+
+To configure it, create your local environment file.
+
+**macOS / Linux:**
+
+```bash
 cp .env.example .env
+```
+
+**Windows PowerShell:**
+
+```powershell
+copy .env.example .env
+```
+
+Configure the required environment variables in `.env` according to the provided `.env.example` file.
+
+> **Note:** Cloud Gemini Mode is optional. Kural can run without API keys using its built-in local offline fallback mode.
 
 
 ## Key Features
